@@ -1,0 +1,130 @@
+* {
+box-sizing: border-box;
+}
+
+body {
+margin: 0;
+font-family: "Book Antiqua", "Palatino Linotype", serif;
+line-height: 1.8;
+color: #1f2937;
+background: #f6f1e8;
+}
+
+.page-bg {
+position: fixed;
+inset: 0;
+z-index: -1;
+background:
+radial-gradient(circle at 15% 0%, rgba(251, 191, 36, 0.16) 0%, transparent 38%),
+radial-gradient(circle at 100% 0%, rgba(56, 189, 248, 0.12) 0%, transparent 45%),
+linear-gradient(180deg, #f8f3ea 0%, #f5efe4 100%);
+}
+
+.reader-topbar {
+position: sticky;
+top: 0;
+display: grid;
+grid-template-columns: 1fr auto;
+gap: 10px 16px;
+align-items: center;
+padding: 14px 22px;
+background: rgba(255, 255, 255, 0.84);
+border-bottom: 1px solid rgba(120, 113, 108, 0.18);
+backdrop-filter: blur(10px);
+}
+
+.topbar-left p {
+margin: 0;
+}
+
+.app-name {
+font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+font-size: 12px;
+font-weight: 700;
+letter-spacing: 0.08em;
+text-transform: uppercase;
+color: #475569;
+}
+
+.app-mode {
+font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+font-size: 13px;
+color: #0f172a;
+}
+
+.topbar-actions {
+display: flex;
+gap: 8px;
+}
+
+.reader-topbar button {
+padding: 8px 11px;
+border-radius: 10px;
+border: 1px solid transparent;
+font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+font-size: 12px;
+font-weight: 700;
+cursor: pointer;
+}
+
+#saveBookmarkBtn {
+background: #0f172a;
+color: #f8fafc;
+}
+
+#saveBookmarkBtn:hover {
+background: #1e293b;
+}
+
+#clearBookmarkBtn {
+background: #fff;
+color: #b91c1c;
+border-color: #fecaca;
+}
+
+#clearBookmarkBtn:hover {
+background: #fff1f2;
+}
+
+#bookmarkStatus {
+grid-column: 1 / -1;
+font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+font-size: 12px;
+color: #57534e;
+}
+
+.reader-shell {
+max-width: 860px;
+margin: 28px auto 42px;
+padding: 0 20px;
+}
+
+#reader {
+white-space: pre-wrap;
+padding: 38px 42px;
+border-radius: 16px;
+background: #fffdfa;
+border: 1px solid rgba(120, 113, 108, 0.22);
+box-shadow: 0 14px 38px rgba(120, 113, 108, 0.17);
+font-size: 20px;
+text-wrap: pretty;
+}
+
+@media (max-width: 760px) {
+.reader-topbar {
+padding: 12px 14px;
+}
+
+.topbar-actions {
+width: 100%;
+}
+
+.topbar-actions button {
+flex: 1;
+}
+
+#reader {
+padding: 26px 18px;
+font-size: 18px;
+}
+}
